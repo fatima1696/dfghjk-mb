@@ -1,0 +1,495 @@
+{
+  "meta": {
+    "title": "Public Humiliation — Ask One Question",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "padSeconds": 0.22,
+    "endPadSeconds": 0.85
+  },
+  "languages": {
+    "en": {
+      "voice": "en-US-AndrewNeural",
+      "keyWords": [
+        "humiliates",
+        "defend",
+        "question",
+        "true",
+        "game",
+        "judge",
+        "defendant",
+        "jury",
+        "angry",
+        "joke",
+        "laugh",
+        "allowed",
+        "neither",
+        "two",
+        "calmest",
+        "happen",
+        "options",
+        "embarrass",
+        "nothing",
+        "insulted",
+        "argued",
+        "explain",
+        "dignified",
+        "cruelty"
+      ],
+      "ui": {
+        "bubbleNotTrue": "THAT'S NOT TRUE!",
+        "stampAllowed": "ALLOWED",
+        "quoteLines": [
+          "WHAT DID YOU WANT",
+          "TO HAPPEN",
+          "WHEN YOU SAID THAT?"
+        ],
+        "opt1Code": "OPTION 01",
+        "opt1Title": "ADMIT CRUELTY",
+        "opt1Sub": "CONFESS INTENT TO EMBARRASS",
+        "opt2Code": "OPTION 02",
+        "opt2Title": "TAKE IT BACK",
+        "opt2Sub": "CLAIM IT MEANT NOTHING IN PUBLIC",
+        "closingTag": "NO DIGNIFIED WAY TO EXPLAIN CRUELTY"
+      },
+      "shots": [
+        {
+          "id": "shot_01_hook",
+          "scene": "hook_spotlight",
+          "rate": "+2%",
+          "pitch": "+0Hz",
+          "narration": "When someone humiliates you in public, don't defend yourself.",
+          "camera": {
+            "move": "static",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.03
+          },
+          "sfx": "spotlight_hum"
+        },
+        {
+          "id": "shot_02_question_badge",
+          "scene": "question_badge",
+          "rate": "+0%",
+          "pitch": "+1Hz",
+          "narration": "Ask one question.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.09
+          },
+          "sfx": "gold_ding"
+        },
+        {
+          "id": "shot_03_not_true",
+          "scene": "bubble_not_true",
+          "rate": "+1%",
+          "pitch": "+0Hz",
+          "narration": "Because the second you say, \"That's not true,\"",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.04
+          },
+          "sfx": "pop_bubble"
+        },
+        {
+          "id": "shot_04_chessboard",
+          "scene": "chessboard_game",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "you've accepted the game.",
+          "camera": {
+            "move": "grid_wipe",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.06
+          },
+          "sfx": "chess_slide"
+        },
+        {
+          "id": "shot_05_judge",
+          "scene": "courtroom_judge",
+          "rate": "+1%",
+          "pitch": "-1Hz",
+          "narration": "He's the judge now.",
+          "camera": {
+            "move": "shake_hit",
+            "zoomStart": 1.02,
+            "zoomEnd": 1.06
+          },
+          "sfx": "gavel_hit"
+        },
+        {
+          "id": "shot_06_defendant_jury",
+          "scene": "defendant_jury",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "You're the defendant. And the room is the jury.",
+          "camera": {
+            "move": "pan_down",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.04
+          },
+          "sfx": "low_whoosh"
+        },
+        {
+          "id": "shot_07_angry",
+          "scene": "angry_shatter",
+          "rate": "+1%",
+          "pitch": "+1Hz",
+          "narration": "If you get angry, he says you can't take a joke.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "glass_crack"
+        },
+        {
+          "id": "shot_08_laugh",
+          "scene": "laugh_allowed_stamp",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "narration": "If you laugh along, you just told everyone it's allowed.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "stamp_slam"
+        },
+        {
+          "id": "shot_09_wait_two",
+          "scene": "wait_two_seconds",
+          "rate": "-3%",
+          "pitch": "-2Hz",
+          "narration": "So you do neither. You wait two seconds. You look right at him. And in the calmest voice you have, you say:",
+          "camera": {
+            "move": "two_stage_push",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.24
+          },
+          "sfx": "clock_ticks"
+        },
+        {
+          "id": "shot_10_the_question",
+          "scene": "kinetic_quote",
+          "rate": "-2%",
+          "pitch": "-2Hz",
+          "narration": "\"What did you want to happen when you said that?\"",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.11
+          },
+          "sfx": "sub_drop"
+        },
+        {
+          "id": "shot_11_two_options",
+          "scene": "two_options_fork",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Now he has two options.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.06
+          },
+          "sfx": "low_whoosh"
+        },
+        {
+          "id": "shot_12_admit",
+          "scene": "option_admit",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Admit he wanted to embarrass you.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.02,
+            "zoomEnd": 1.09
+          },
+          "sfx": "stamp_slam"
+        },
+        {
+          "id": "shot_13_take_back",
+          "scene": "option_take_back",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "narration": "Or claim he meant nothing by it, and take it back in front of everyone.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.08
+          },
+          "sfx": "pop_bubble"
+        },
+        {
+          "id": "shot_14_explain",
+          "scene": "power_reversal",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "You haven't insulted him. You haven't argued. You just made him explain himself.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.07
+          },
+          "sfx": "gold_ding"
+        },
+        {
+          "id": "shot_15_cruelty",
+          "scene": "dignified_closing",
+          "rate": "-3%",
+          "pitch": "-2Hz",
+          "narration": "And there is no dignified way to explain cruelty.",
+          "camera": {
+            "move": "slow_push",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "sub_drop"
+        }
+      ]
+    },
+    "es": {
+      "voice": "es-MX-JorgeNeural",
+      "keyWords": [
+        "humille",
+        "defiendas",
+        "pregunta",
+        "cierto",
+        "juego",
+        "juez",
+        "acusado",
+        "jurado",
+        "enojas",
+        "broma",
+        "ríes",
+        "permitido",
+        "ninguna",
+        "dos",
+        "calmada",
+        "pasara",
+        "opciones",
+        "avergonzarte",
+        "retractarse",
+        "insultaste",
+        "discutiste",
+        "explique",
+        "digna",
+        "crueldad"
+      ],
+      "ui": {
+        "bubbleNotTrue": "¡ESO NO ES CIERTO!",
+        "stampAllowed": "PERMITIDO",
+        "quoteLines": [
+          "¿QUÉ QUERÍAS QUE PASARA",
+          "CUANDO DIJISTE ESO?"
+        ],
+        "opt1Code": "OPCIÓN 01",
+        "opt1Title": "ADMITIR CRUELDAD",
+        "opt1Sub": "CONFESAR QUE QUERÍA AVERGONZARTE",
+        "opt2Code": "OPCIÓN 02",
+        "opt2Title": "RETRACTARSE",
+        "opt2Sub": "DECIR QUE NO FUE NADA EN PÚBLICO",
+        "closingTag": "NO HAY FORMA DIGNA DE EXPLICAR LA CRUELDAD"
+      },
+      "shots": [
+        {
+          "id": "shot_01_hook",
+          "scene": "hook_spotlight",
+          "rate": "+2%",
+          "pitch": "+0Hz",
+          "narration": "Cuando alguien te humille en público, no te defiendas.",
+          "camera": {
+            "move": "static",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.03
+          },
+          "sfx": "spotlight_hum"
+        },
+        {
+          "id": "shot_02_question_badge",
+          "scene": "question_badge",
+          "rate": "+0%",
+          "pitch": "+1Hz",
+          "narration": "Haz una sola pregunta.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.09
+          },
+          "sfx": "gold_ding"
+        },
+        {
+          "id": "shot_03_not_true",
+          "scene": "bubble_not_true",
+          "rate": "+1%",
+          "pitch": "+0Hz",
+          "narration": "Porque en el instante en que dices \"eso no es cierto\",",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.04
+          },
+          "sfx": "pop_bubble"
+        },
+        {
+          "id": "shot_04_chessboard",
+          "scene": "chessboard_game",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "aceptaste su juego.",
+          "camera": {
+            "move": "grid_wipe",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.06
+          },
+          "sfx": "chess_slide"
+        },
+        {
+          "id": "shot_05_judge",
+          "scene": "courtroom_judge",
+          "rate": "+1%",
+          "pitch": "-1Hz",
+          "narration": "Ahora él es el juez.",
+          "camera": {
+            "move": "shake_hit",
+            "zoomStart": 1.02,
+            "zoomEnd": 1.06
+          },
+          "sfx": "gavel_hit"
+        },
+        {
+          "id": "shot_06_defendant_jury",
+          "scene": "defendant_jury",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "Tú eres el acusado. Y toda la sala es el jurado.",
+          "camera": {
+            "move": "pan_down",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.04
+          },
+          "sfx": "low_whoosh"
+        },
+        {
+          "id": "shot_07_angry",
+          "scene": "angry_shatter",
+          "rate": "+1%",
+          "pitch": "+1Hz",
+          "narration": "Si te enojas, dirá que no aguantas una broma.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "glass_crack"
+        },
+        {
+          "id": "shot_08_laugh",
+          "scene": "laugh_allowed_stamp",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "narration": "Si te ríes con él, le acabas de decir a todos que está permitido.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "stamp_slam"
+        },
+        {
+          "id": "shot_09_wait_two",
+          "scene": "wait_two_seconds",
+          "rate": "-3%",
+          "pitch": "-2Hz",
+          "narration": "Así que no haces ninguna. Esperas dos segundos. Lo miras directo a los ojos. Y con la voz más calmada que tengas, le dices:",
+          "camera": {
+            "move": "two_stage_push",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.24
+          },
+          "sfx": "clock_ticks"
+        },
+        {
+          "id": "shot_10_the_question",
+          "scene": "kinetic_quote",
+          "rate": "-2%",
+          "pitch": "-2Hz",
+          "narration": "\"¿Qué querías que pasara cuando dijiste eso?\"",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.11
+          },
+          "sfx": "sub_drop"
+        },
+        {
+          "id": "shot_11_two_options",
+          "scene": "two_options_fork",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Ahora tiene dos opciones.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.06
+          },
+          "sfx": "low_whoosh"
+        },
+        {
+          "id": "shot_12_admit",
+          "scene": "option_admit",
+          "rate": "+0%",
+          "pitch": "-1Hz",
+          "narration": "Admitir que quería avergonzarte.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.02,
+            "zoomEnd": 1.09
+          },
+          "sfx": "stamp_slam"
+        },
+        {
+          "id": "shot_13_take_back",
+          "scene": "option_take_back",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "narration": "O decir que no quiso decir nada y retractarse frente a todos.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.08
+          },
+          "sfx": "pop_bubble"
+        },
+        {
+          "id": "shot_14_explain",
+          "scene": "power_reversal",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "narration": "No lo insultaste. No discutiste. Solo lo obligaste a explicarse.",
+          "camera": {
+            "move": "push_in",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.07
+          },
+          "sfx": "gold_ding"
+        },
+        {
+          "id": "shot_15_cruelty",
+          "scene": "dignified_closing",
+          "rate": "-3%",
+          "pitch": "-2Hz",
+          "narration": "Y no existe ninguna forma digna de explicar la crueldad.",
+          "camera": {
+            "move": "slow_push",
+            "zoomStart": 1.0,
+            "zoomEnd": 1.1
+          },
+          "sfx": "sub_drop"
+        }
+      ]
+    }
+  }
+}

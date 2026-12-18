@@ -1,0 +1,13 @@
+{
+  "name": "public-humiliation-question-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "15-Shot 9:16 30fps Editorial Vector Motion Graphics Reel \u2014 One Question for Public Humiliation (EN + ES)",
+  "scripts": {
+    "render": "node scripts/render_video.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

@@ -1,0 +1,108 @@
+name: Render Public Humiliation Question Reel (EN + ES)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Languages to render (both, en, or es)'
+        required: true
+        default: 'en'
+        type: choice
+        options:
+          - both
+          - en
+          - es
+      quality:
+        description: 'preview_stills = 8 hero PNGs (~45s) | preview = 540p video (~2m) | hd = 1080p video (~4m)'
+        required: true
+        default: 'preview_stills'
+        type: choice
+        options:
+          - preview_stills
+          - preview
+          - hd
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, es]
+
+    steps:
+      - name: Check language selection
+        id: check
+        run: |
+          SEL="${{ github.event.inputs.languages || 'en' }}"
+          if [ "$SEL" = "both" ] || [ "$SEL" = "${{ matrix.lang }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg, espeak-ng & clean system fonts
+        if: steps.check.outputs.run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-liberation fonts-dejavu-core
+
+      - name: Set up Python 3.11 & Node.js 20
+        if: steps.check.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - if: steps.check.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright Chromium
+        if: steps.check.outputs.run == 'true'
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Run Fast Preview Stills Mode (8 Hero PNGs)
+        if: steps.check.outputs.run == 'true' && (github.event.inputs.quality || 'preview_stills') == 'preview_stills'
+        run: |
+          python3 scripts/make_preview_timeline.py --lang ${{ matrix.lang }} --out output/preview_tl_${{ matrix.lang }}.json
+          node scripts/render_video.js \
+            --timeline output/preview_tl_${{ matrix.lang }}.json \
+            --out output/preview_stills_${{ matrix.lang }} \
+            --still-only
+
+      - name: Generate Audio-First TTS, Word Timestamps & SFX (Video Mode)
+        if: steps.check.outputs.run == 'true' && (github.event.inputs.quality || 'preview_stills') != 'preview_stills'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python3 scripts/generate_audio.py --lang ${{ matrix.lang }} --model base
+
+      - name: Render 9:16 30fps MP4 via Playwright + FFmpeg
+        if: steps.check.outputs.run == 'true' && (github.event.inputs.quality || 'preview_stills') != 'preview_stills'
+        run: |
+          node scripts/render_video.js \
+            --timeline output/timeline_${{ matrix.lang }}.json \
+            --audio output/master_audio_${{ matrix.lang }}.wav \
+            --out output/public-humiliation-${{ matrix.lang }}.mp4 \
+            --quality ${{ github.event.inputs.quality || 'hd' }}
+
+      - name: Upload Artifacts
+        if: always() && steps.check.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-humiliation-${{ matrix.lang }}-${{ github.event.inputs.quality || 'preview_stills' }}
+          path: |
+            output/preview_stills_${{ matrix.lang }}/*.png
+            output/public-humiliation-${{ matrix.lang }}.mp4
+            output/captions_${{ matrix.lang }}.srt
+          if-no-files-found: warn
